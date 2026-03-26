@@ -82,14 +82,15 @@ def generar_resumen(df):
     resumen["estado_vuelo"].columns = ["estado", "total"]
 
     en_vuelo = df[df["en_tierra"] == False]
+
     resumen["estadisticas"] = {
-        "total_aviones": len(df),
-        "en_vuelo": len(en_vuelo),
-        "en_tierra": len(df) - len(en_vuelo),
-        "velocidad_promedio_kmh": round(en_vuelo["velocidad_kmh"].mean(), 2),
-        "velocidad_maxima_kmh": round(en_vuelo["velocidad_kmh"].max(), 2),
-        "altitud_promedio_pies": round(en_vuelo["altitud_pies"].mean(), 0),
-        "altitud_maxima_pies": round(en_vuelo["altitud_pies"].max(), 0),
+          "total_aviones": len(df),
+          "en_vuelo": len(en_vuelo),
+          "en_tierra": len(df) - len(en_vuelo),
+          "velocidad_promedio_kmh": float(round(en_vuelo["velocidad_kmh"].mean(), 2)),
+          "velocidad_maxima_kmh": float(round(en_vuelo["velocidad_kmh"].max(), 2)),
+          "altitud_promedio_pies": float(round(en_vuelo["altitud_pies"].mean(), 0)),
+          "altitud_maxima_pies": float(round(en_vuelo["altitud_pies"].max(), 0)),
     }
 
     print("\n========== RESUMEN DEL TRÁFICO AÉREO ==========")
@@ -114,6 +115,9 @@ def transformar(ruta_archivo):
     df = limpiar_datos(df)
 
     resumen = generar_resumen(df)
+
+    for col in df.select_dtypes(include=["float64"]).columns:
+          df[col] = df[col].apply(lambda x: float(x) if pd.notna(x) else None)
 
     os.makedirs("data", exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
