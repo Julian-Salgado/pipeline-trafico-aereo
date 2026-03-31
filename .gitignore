@@ -1,7 +1,11 @@
 venv/
+airflow_venv/
 data/
 logs/
 __pycache__/
 *.pyc
 .env
-airflow_venv/
+airflow/airflow.cfg
+airflow/airflow.db
+airflow/logs/
+airflow/airflow-worker.pid
